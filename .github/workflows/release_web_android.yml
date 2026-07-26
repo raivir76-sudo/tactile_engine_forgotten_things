@@ -33,6 +33,11 @@ jobs:
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
 
+      - name: Ensure Android project scaffolding
+        run: |
+          flutter create . --platforms=android --project-name tactile_engine_forgotten_things --org com.tactileengine.forgottenthings
+          git checkout -- android/app/src/main/AndroidManifest.xml
+
       - name: Install dependencies
         run: flutter pub get
 

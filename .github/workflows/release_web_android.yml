@@ -1,0 +1,79 @@
+name: Release Web and Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+env:
+  FLUTTER_VERSION: "3.24.0"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build web release
+        run: flutter build web --release --base-href /tactile_engine_forgotten_things/
+
+      - name: Build Android APK release
+        run: flutter build apk --release
+
+      - name: Build Android App Bundle release
+        run: flutter build appbundle --release
+
+      - name: Prepare deploy folder
+        run: |
+          mkdir -p deploy/downloads
+          cp -r build/web/* deploy/
+          cp build/app/outputs/flutter-apk/app-release.apk deploy/downloads/
+          cp build/app/outputs/bundle/release/app-release.aab deploy/downloads/
+          cp deploy_template/index.html deploy/downloads/index.html
+
+      - name: Upload web artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: deploy
+
+      - name: Upload Android artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-release-files
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/app/outputs/bundle/release/app-release.aab
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

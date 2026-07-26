@@ -1,0 +1,11 @@
+{
+  "name": "Tactile Engine: Forgotten Things",
+  "short_name": "Tactile Engine",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0E1A17",
+  "theme_color": "#005B4D",
+  "description": "Smart daily essential tracker with visual proof vault.",
+  "orientation": "portrait",
+  "icons": []
+}

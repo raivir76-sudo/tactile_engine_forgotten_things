@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tactile_engine_forgotten_things/models/app_enums.dart';
 import 'package:tactile_engine_forgotten_things/models/checklist_item.dart';
 
 class ChecklistItemTile extends StatelessWidget {

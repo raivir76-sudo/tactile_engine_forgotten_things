@@ -1,5 +1,5 @@
 import 'package:tactile_engine_forgotten_things/models/app_enums.dart';
-import 'package:vibration/vibration.dart';
+import 'package:flutter/services.dart';
 
 class HapticsService {
   Future<void> pulse(HapticLevel level) async {
@@ -7,19 +7,14 @@ class HapticsService {
       return;
     }
 
-    final bool hasVibrator = await Vibration.hasVibrator() ?? false;
-    if (!hasVibrator) {
-      return;
-    }
-
     switch (level) {
       case HapticLevel.off:
         return;
       case HapticLevel.light:
-        await Vibration.vibrate(duration: 30, amplitude: 40);
+        await HapticFeedback.lightImpact();
         return;
       case HapticLevel.heavy:
-        await Vibration.vibrate(duration: 65, amplitude: 180);
+        await HapticFeedback.heavyImpact();
         return;
     }
   }

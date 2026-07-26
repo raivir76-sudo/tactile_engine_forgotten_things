@@ -37,7 +37,7 @@ jobs:
         run: flutter pub get
 
       - name: Build web release
-        run: flutter build web --release --base-href /tactile_engine_forgotten_things/
+        run: flutter build web --release --no-tree-shake-icons --base-href /tactile_engine_forgotten_things/
 
       - name: Build Android APK release
         run: flutter build apk --release

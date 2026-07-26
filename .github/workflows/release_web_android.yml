@@ -35,8 +35,13 @@ jobs:
 
       - name: Ensure Android project scaffolding
         run: |
-          flutter create . --platforms=android --project-name tactile_engine_forgotten_things --org com.tactileengine.forgottenthings
-          git checkout -- android/app/src/main/AndroidManifest.xml
+          manifest_backup="$(mktemp)"
+          cp android/app/src/main/AndroidManifest.xml "$manifest_backup"
+          temp_project_dir="$(mktemp -d)"
+          flutter create "$temp_project_dir/generated" --platforms=android --project-name forgottenthings --org com.tactileengine
+          rm -rf android
+          cp -R "$temp_project_dir/generated/android" ./android
+          cp "$manifest_backup" android/app/src/main/AndroidManifest.xml
 
       - name: Install dependencies
         run: flutter pub get
